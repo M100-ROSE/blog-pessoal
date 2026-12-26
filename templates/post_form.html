@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.pk|yesno:"Editar,Nova postagem" }} - Blog Pessoal{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if post.pk %}Editar postagem{% else %}Nova postagem{% endif %}</h1>
+
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{% url 'posts:list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

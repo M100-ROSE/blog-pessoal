@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir postagem - Blog Pessoal{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Excluir postagem</h1>
+<p>Tem certeza de que deseja excluir a postagem <strong>{{ object.title }}</strong>?</p>
+
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+    <a href="{% url 'posts:detail' object.pk %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
